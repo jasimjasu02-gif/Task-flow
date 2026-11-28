@@ -11,10 +11,7 @@ void main() {
 
 /// Root widget for the TaskFlow application.
 class TaskFlowApp extends StatelessWidget {
-  const TaskFlowApp({
-    super.key,
-    this.apiService,
-  });
+  const TaskFlowApp({super.key, this.apiService});
 
   /// Optional [ApiService] override, primarily for testing.
   final ApiService? apiService;
@@ -71,9 +68,7 @@ class TaskFlowApp extends StatelessWidget {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
       ),
     );
   }

@@ -28,11 +28,9 @@ class ApiException implements Exception {
 /// server. Callers must update local application state from the returned
 /// values.
 class ApiService {
-  ApiService({
-    http.Client? client,
-    Duration timeout = _defaultTimeout,
-  })  : _client = client ?? http.Client(),
-        _timeout = timeout;
+  ApiService({http.Client? client, Duration timeout = _defaultTimeout})
+    : _client = client ?? http.Client(),
+      _timeout = timeout;
 
   static const String baseUrl = 'https://jsonplaceholder.typicode.com';
   static const Duration _defaultTimeout = Duration(seconds: 15);
@@ -75,11 +73,7 @@ class ApiService {
 
     return _executeRequest('creating task', () async {
       final response = await _client
-          .post(
-            uri,
-            headers: _jsonHeaders,
-            body: jsonEncode(task.toJson()),
-          )
+          .post(uri, headers: _jsonHeaders, body: jsonEncode(task.toJson()))
           .timeout(_timeout);
 
       _ensureSuccessStatus(response, 'Failed to create task');
@@ -100,11 +94,7 @@ class ApiService {
 
     return _executeRequest('updating task', () async {
       final response = await _client
-          .put(
-            uri,
-            headers: _jsonHeaders,
-            body: jsonEncode(task.toJson()),
-          )
+          .put(uri, headers: _jsonHeaders, body: jsonEncode(task.toJson()))
           .timeout(_timeout);
 
       _ensureSuccessStatus(response, 'Failed to update task');

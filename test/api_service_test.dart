@@ -56,37 +56,42 @@ void main() {
       expect(created.title, 'New Task');
     });
 
-    test('updateTask sends PUT to /todos/{id} and returns updated TaskModel', () async {
-      final client = MockClient((request) async {
-        expect(request.method, 'PUT');
-        expect(request.url.toString(), '${ApiService.baseUrl}/todos/7');
-        return http.Response(
-          jsonEncode({
-            'id': 7,
-            'userId': 1,
-            'title': 'Updated Task',
-            'completed': true,
-          }),
-          200,
+    test(
+      'updateTask sends PUT to /todos/{id} and returns updated TaskModel',
+      () async {
+        final client = MockClient((request) async {
+          expect(request.method, 'PUT');
+          expect(request.url.toString(), '${ApiService.baseUrl}/todos/7');
+          return http.Response(
+            jsonEncode({
+              'id': 7,
+              'userId': 1,
+              'title': 'Updated Task',
+              'completed': true,
+            }),
+            200,
+          );
+        });
+
+        final service = ApiService(client: client);
+        final updated = await service.updateTask(
+          const TaskModel(
+            id: 7,
+            userId: 1,
+            title: 'Updated Task',
+            completed: true,
+          ),
         );
-      });
 
-      final service = ApiService(client: client);
-      final updated = await service.updateTask(
-        const TaskModel(
-          id: 7,
-          userId: 1,
-          title: 'Updated Task',
-          completed: true,
-        ),
-      );
-
-      expect(updated.id, 7);
-      expect(updated.completed, isTrue);
-    });
+        expect(updated.id, 7);
+        expect(updated.completed, isTrue);
+      },
+    );
 
     test('updateTask throws ApiException when task id is null', () async {
-      final service = ApiService(client: MockClient((_) async => http.Response('', 200)));
+      final service = ApiService(
+        client: MockClient((_) async => http.Response('', 200)),
+      );
 
       await expectLater(
         () => service.updateTask(const TaskModel(userId: 1, title: 'No ID')),
@@ -106,7 +111,9 @@ void main() {
     });
 
     test('throws ApiException on non-2xx HTTP status', () async {
-      final client = MockClient((_) async => http.Response('Server Error', 500));
+      final client = MockClient(
+        (_) async => http.Response('Server Error', 500),
+      );
       final service = ApiService(client: client);
 
       await expectLater(
@@ -127,10 +134,7 @@ void main() {
         timeout: const Duration(milliseconds: 10),
       );
 
-      await expectLater(
-        service.getTasks,
-        throwsA(isA<ApiException>()),
-      );
+      await expectLater(service.getTasks, throwsA(isA<ApiException>()));
     });
   });
 }

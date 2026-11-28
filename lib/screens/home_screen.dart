@@ -77,9 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _handleEditTask(TaskModel task) async {
     final saved = await Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(
-        builder: (_) => AddEditTaskScreen(task: task),
-      ),
+      MaterialPageRoute<bool>(builder: (_) => AddEditTaskScreen(task: task)),
     );
     if (saved == true && mounted) {
       _showFeedbackSnackBar('Task updated successfully');
@@ -98,9 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
             borderRadius: BorderRadius.circular(16),
           ),
           title: const Text('Delete task?'),
-          content: Text(
-            'Are you sure you want to delete "${task.title}"?',
-          ),
+          content: Text('Are you sure you want to delete "${task.title}"?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -134,9 +130,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _onAddTaskPressed() async {
     final saved = await Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(
-        builder: (_) => const AddEditTaskScreen(),
-      ),
+      MaterialPageRoute<bool>(builder: (_) => const AddEditTaskScreen()),
     );
     if (saved == true && mounted) {
       _showFeedbackSnackBar('Task added successfully');
@@ -176,8 +170,9 @@ class _HomeScreenState extends State<HomeScreen> {
               builder: (context, provider, _) {
                 final allTasks = provider.tasks;
                 final totalCount = allTasks.length;
-                final completedCount =
-                    allTasks.where((task) => task.completed).length;
+                final completedCount = allTasks
+                    .where((task) => task.completed)
+                    .length;
                 final pendingCount = totalCount - completedCount;
                 final filteredTasks = _applyFilters(allTasks);
 
@@ -244,9 +239,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             horizontalPadding: horizontalPadding,
                             isTabletOrDesktop: isTabletOrDesktop,
                           ),
-                          const SliverToBoxAdapter(
-                            child: SizedBox(height: 88),
-                          ),
+                          const SliverToBoxAdapter(child: SizedBox(height: 88)),
                         ],
                       ),
                     ),
@@ -320,10 +313,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return SliverPadding(
-      padding: EdgeInsets.symmetric(
-        horizontal: horizontalPadding,
-        vertical: 4,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: 4),
       sliver: SliverList.separated(
         itemCount: filteredTasks.length,
         separatorBuilder: (_, _) =>
@@ -494,18 +484,13 @@ class _FilterChipsBar extends StatelessWidget {
       label: Text(label),
       selected: selectedFilter == filter,
       onSelected: (_) => onSelected(filter),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     );
   }
 }
 
 class _InlineErrorBanner extends StatelessWidget {
-  const _InlineErrorBanner({
-    required this.message,
-    required this.onRetry,
-  });
+  const _InlineErrorBanner({required this.message, required this.onRetry});
 
   final String message;
   final VoidCallback onRetry;
@@ -535,10 +520,7 @@ class _InlineErrorBanner extends StatelessWidget {
               ),
             ),
           ),
-          TextButton(
-            onPressed: onRetry,
-            child: const Text('Retry'),
-          ),
+          TextButton(onPressed: onRetry, child: const Text('Retry')),
         ],
       ),
     );

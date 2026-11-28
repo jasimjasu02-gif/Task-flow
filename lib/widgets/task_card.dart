@@ -23,8 +23,9 @@ class TaskCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isCompleted = task.completed;
-    final statusColor =
-        isCompleted ? Colors.green.shade700 : theme.colorScheme.primary;
+    final statusColor = isCompleted
+        ? Colors.green.shade700
+        : theme.colorScheme.primary;
 
     return Container(
       decoration: BoxDecoration(
@@ -70,8 +71,9 @@ class TaskCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyLarge?.copyWith(
                       fontWeight: FontWeight.w500,
-                      decoration:
-                          isCompleted ? TextDecoration.lineThrough : null,
+                      decoration: isCompleted
+                          ? TextDecoration.lineThrough
+                          : null,
                       color: isCompleted
                           ? theme.colorScheme.onSurfaceVariant
                           : theme.colorScheme.onSurface,

@@ -78,20 +78,24 @@ void main() {
       expect(loadingStates, [true, false]);
     });
 
-    test('fetchTasks sets errorMessage and preserves existing tasks on failure', () async {
-      mockApi.onGetTasks = () async => [
-            const TaskModel(id: 1, userId: 1, title: 'Existing'),
-          ];
-      await provider.fetchTasks();
+    test(
+      'fetchTasks sets errorMessage and preserves existing tasks on failure',
+      () async {
+        mockApi.onGetTasks = () async => [
+          const TaskModel(id: 1, userId: 1, title: 'Existing'),
+        ];
+        await provider.fetchTasks();
 
-      mockApi.onGetTasks = () async => throw const ApiException('Network error');
-      await provider.fetchTasks();
+        mockApi.onGetTasks = () async =>
+            throw const ApiException('Network error');
+        await provider.fetchTasks();
 
-      expect(provider.tasks, hasLength(1));
-      expect(provider.tasks.first.title, 'Existing');
-      expect(provider.errorMessage, 'Network error');
-      expect(provider.isLoading, isFalse);
-    });
+        expect(provider.tasks, hasLength(1));
+        expect(provider.tasks.first.title, 'Existing');
+        expect(provider.errorMessage, 'Network error');
+        expect(provider.isLoading, isFalse);
+      },
+    );
 
     test('addTask adds returned task on success', () async {
       mockApi.onCreateTask = (task) async => task.copyWith(id: 201);
@@ -109,7 +113,8 @@ void main() {
     });
 
     test('addTask does not modify local tasks on failure', () async {
-      mockApi.onCreateTask = (_) async => throw const ApiException('Create failed');
+      mockApi.onCreateTask = (_) async =>
+          throw const ApiException('Create failed');
 
       final result = await provider.addTask(
         const TaskModel(userId: 1, title: 'Failing Task'),
@@ -123,9 +128,9 @@ void main() {
 
     test('editTask updates matching task on success', () async {
       mockApi.onGetTasks = () async => [
-            const TaskModel(id: 1, userId: 1, title: 'Old Title'),
-            const TaskModel(id: 2, userId: 1, title: 'Other Task'),
-          ];
+        const TaskModel(id: 1, userId: 1, title: 'Old Title'),
+        const TaskModel(id: 2, userId: 1, title: 'Other Task'),
+      ];
       await provider.fetchTasks();
 
       mockApi.onUpdateTask = (task) async => task;
@@ -141,11 +146,12 @@ void main() {
 
     test('editTask preserves local tasks on failure', () async {
       mockApi.onGetTasks = () async => [
-            const TaskModel(id: 1, userId: 1, title: 'Original'),
-          ];
+        const TaskModel(id: 1, userId: 1, title: 'Original'),
+      ];
       await provider.fetchTasks();
 
-      mockApi.onUpdateTask = (_) async => throw const ApiException('Update failed');
+      mockApi.onUpdateTask = (_) async =>
+          throw const ApiException('Update failed');
       final result = await provider.editTask(
         const TaskModel(id: 1, userId: 1, title: 'Should Not Apply'),
       );
@@ -157,9 +163,9 @@ void main() {
 
     test('deleteTask removes task on success', () async {
       mockApi.onGetTasks = () async => [
-            const TaskModel(id: 1, userId: 1, title: 'Keep'),
-            const TaskModel(id: 2, userId: 1, title: 'Delete'),
-          ];
+        const TaskModel(id: 1, userId: 1, title: 'Keep'),
+        const TaskModel(id: 2, userId: 1, title: 'Delete'),
+      ];
       await provider.fetchTasks();
 
       final result = await provider.deleteTask(2);
@@ -172,11 +178,12 @@ void main() {
 
     test('deleteTask keeps task in list on failure', () async {
       mockApi.onGetTasks = () async => [
-            const TaskModel(id: 1, userId: 1, title: 'Keep'),
-          ];
+        const TaskModel(id: 1, userId: 1, title: 'Keep'),
+      ];
       await provider.fetchTasks();
 
-      mockApi.onDeleteTask = (_) async => throw const ApiException('Delete failed');
+      mockApi.onDeleteTask = (_) async =>
+          throw const ApiException('Delete failed');
       final result = await provider.deleteTask(1);
 
       expect(result, isFalse);
@@ -184,17 +191,25 @@ void main() {
       expect(provider.errorMessage, 'Delete failed');
     });
 
-    test('toggleTaskCompletion toggles completed status via updateTask', () async {
-      const task = TaskModel(id: 1, userId: 1, title: 'Toggle me', completed: false);
-      mockApi.onGetTasks = () async => [task];
-      await provider.fetchTasks();
+    test(
+      'toggleTaskCompletion toggles completed status via updateTask',
+      () async {
+        const task = TaskModel(
+          id: 1,
+          userId: 1,
+          title: 'Toggle me',
+          completed: false,
+        );
+        mockApi.onGetTasks = () async => [task];
+        await provider.fetchTasks();
 
-      mockApi.onUpdateTask = (updated) async => updated;
-      final result = await provider.toggleTaskCompletion(task);
+        mockApi.onUpdateTask = (updated) async => updated;
+        final result = await provider.toggleTaskCompletion(task);
 
-      expect(result, isTrue);
-      expect(provider.tasks.first.completed, isTrue);
-    });
+        expect(result, isTrue);
+        expect(provider.tasks.first.completed, isTrue);
+      },
+    );
 
     test('prevents duplicate submissions while isSubmitting is true', () async {
       final completer = Completer<TaskModel>();

@@ -64,7 +64,9 @@ void main() {
       WidgetTester tester,
     ) async {
       final api = _MockAddEditApiService();
-      await tester.pumpWidget(_wrapWithProvider(api, const AddEditTaskScreen()));
+      await tester.pumpWidget(
+        _wrapWithProvider(api, const AddEditTaskScreen()),
+      );
 
       await tester.tap(find.widgetWithText(FilledButton, 'Create Task'));
       await tester.pump();
@@ -81,7 +83,9 @@ void main() {
       WidgetTester tester,
     ) async {
       final api = _MockAddEditApiService();
-      await tester.pumpWidget(_wrapWithProvider(api, const AddEditTaskScreen()));
+      await tester.pumpWidget(
+        _wrapWithProvider(api, const AddEditTaskScreen()),
+      );
 
       await tester.enterText(find.byType(TextFormField), 'ab');
       await tester.tap(find.widgetWithText(FilledButton, 'Create Task'));
@@ -98,7 +102,9 @@ void main() {
       WidgetTester tester,
     ) async {
       final api = _MockAddEditApiService();
-      await tester.pumpWidget(_wrapWithProvider(api, const AddEditTaskScreen()));
+      await tester.pumpWidget(
+        _wrapWithProvider(api, const AddEditTaskScreen()),
+      );
 
       final longTitle = 'a' * 101;
       await tester.enterText(find.byType(TextFormField), longTitle);
@@ -192,7 +198,9 @@ void main() {
       final api = _MockAddEditApiService()
         ..onCreateTask = (_) async => throw const ApiException('Server down');
 
-      await tester.pumpWidget(_wrapWithProvider(api, const AddEditTaskScreen()));
+      await tester.pumpWidget(
+        _wrapWithProvider(api, const AddEditTaskScreen()),
+      );
 
       await tester.enterText(find.byType(TextFormField), 'Keep this text');
       await tester.tap(find.widgetWithText(FilledButton, 'Create Task'));
@@ -210,7 +218,9 @@ void main() {
       final api = _MockAddEditApiService()
         ..onCreateTask = (_) => completer.future;
 
-      await tester.pumpWidget(_wrapWithProvider(api, const AddEditTaskScreen()));
+      await tester.pumpWidget(
+        _wrapWithProvider(api, const AddEditTaskScreen()),
+      );
 
       await tester.enterText(find.byType(TextFormField), 'Submit once');
       await tester.tap(find.widgetWithText(FilledButton, 'Create Task'));

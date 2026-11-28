@@ -85,7 +85,9 @@ void main() {
         expect(tester.takeException(), isNull);
 
         if (width >= 1366.0) {
-          final taskCardRect = tester.getRect(find.text('Completed sample task'));
+          final taskCardRect = tester.getRect(
+            find.text('Completed sample task'),
+          );
           expect(taskCardRect.left, greaterThan(100));
         }
       });
@@ -123,50 +125,51 @@ void main() {
   });
 
   group('Complete CRUD flow integration', () {
-    testWidgets('verifies Read, Create, Update, Toggle, and Delete end-to-end', (
-      WidgetTester tester,
-    ) async {
-      final api = _CrudMockApiService();
-      await tester.pumpWidget(_buildApp(api, const HomeScreen()));
-      await tester.pumpAndSettle();
+    testWidgets(
+      'verifies Read, Create, Update, Toggle, and Delete end-to-end',
+      (WidgetTester tester) async {
+        final api = _CrudMockApiService();
+        await tester.pumpWidget(_buildApp(api, const HomeScreen()));
+        await tester.pumpAndSettle();
 
-      // 1. READ
-      expect(api.calls, contains('GET'));
-      expect(find.text('Completed sample task'), findsOneWidget);
+        // 1. READ
+        expect(api.calls, contains('GET'));
+        expect(find.text('Completed sample task'), findsOneWidget);
 
-      // 2. CREATE
-      await tester.tap(find.byTooltip('Add Task'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextFormField), 'CRUD Created Task');
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Task'));
-      await tester.pumpAndSettle();
+        // 2. CREATE
+        await tester.tap(find.byTooltip('Add Task'));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextFormField), 'CRUD Created Task');
+        await tester.tap(find.widgetWithText(FilledButton, 'Create Task'));
+        await tester.pumpAndSettle();
 
-      expect(api.calls, contains('POST'));
-      expect(find.text('CRUD Created Task'), findsOneWidget);
+        expect(api.calls, contains('POST'));
+        expect(find.text('CRUD Created Task'), findsOneWidget);
 
-      // 3. UPDATE (Edit title)
-      await tester.tap(find.byTooltip('Edit task').first);
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextFormField), 'CRUD Updated Task');
-      await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
-      await tester.pumpAndSettle();
+        // 3. UPDATE (Edit title)
+        await tester.tap(find.byTooltip('Edit task').first);
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextFormField), 'CRUD Updated Task');
+        await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
+        await tester.pumpAndSettle();
 
-      expect(api.calls, contains('PUT:201'));
-      expect(find.text('CRUD Updated Task'), findsOneWidget);
+        expect(api.calls, contains('PUT:201'));
+        expect(find.text('CRUD Updated Task'), findsOneWidget);
 
-      // 4. UPDATE (Toggle completion)
-      await tester.tap(find.byType(Checkbox).first);
-      await tester.pumpAndSettle();
-      expect(api.calls.where((c) => c == 'PUT:201'), hasLength(2));
+        // 4. UPDATE (Toggle completion)
+        await tester.tap(find.byType(Checkbox).first);
+        await tester.pumpAndSettle();
+        expect(api.calls.where((c) => c == 'PUT:201'), hasLength(2));
 
-      // 5. DELETE
-      await tester.tap(find.byTooltip('Delete task').first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
-      await tester.pumpAndSettle();
+        // 5. DELETE
+        await tester.tap(find.byTooltip('Delete task').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+        await tester.pumpAndSettle();
 
-      expect(api.calls, contains('DELETE:201'));
-      expect(find.text('CRUD Updated Task'), findsNothing);
-    });
+        expect(api.calls, contains('DELETE:201'));
+        expect(find.text('CRUD Updated Task'), findsNothing);
+      },
+    );
   });
 }

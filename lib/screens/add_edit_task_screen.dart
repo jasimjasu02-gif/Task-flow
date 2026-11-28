@@ -6,10 +6,7 @@ import '../providers/task_provider.dart';
 
 /// Screen for creating a new task or editing an existing [TaskModel].
 class AddEditTaskScreen extends StatefulWidget {
-  const AddEditTaskScreen({
-    super.key,
-    this.task,
-  });
+  const AddEditTaskScreen({super.key, this.task});
 
   /// Task to edit. When `null`, the screen operates in Add Task mode.
   final TaskModel? task;
@@ -159,7 +156,8 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
                               hintText: 'e.g., Prepare sprint review notes',
                               prefixIcon: const Icon(Icons.task_alt_rounded),
                               filled: true,
-                              fillColor: theme.colorScheme.surfaceContainerLowest,
+                              fillColor:
+                                  theme.colorScheme.surfaceContainerLowest,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
                               ),
@@ -245,8 +243,9 @@ class _TaskStatusInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final statusColor =
-        completed ? Colors.green.shade700 : theme.colorScheme.primary;
+    final statusColor = completed
+        ? Colors.green.shade700
+        : theme.colorScheme.primary;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

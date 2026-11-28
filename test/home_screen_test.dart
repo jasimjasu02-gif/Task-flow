@@ -58,7 +58,8 @@ void main() {
       WidgetTester tester,
     ) async {
       final completer = Completer<List<TaskModel>>();
-      final api = _MockDashboardApiService()..onGetTasks = () => completer.future;
+      final api = _MockDashboardApiService()
+        ..onGetTasks = () => completer.future;
 
       await tester.pumpWidget(_buildTestApp(api));
       await tester.pump();
@@ -79,9 +80,7 @@ void main() {
           if (shouldFail) {
             throw const ApiException('Failed to connect');
           }
-          return const [
-            TaskModel(id: 1, userId: 1, title: 'Recovered Task'),
-          ];
+          return const [TaskModel(id: 1, userId: 1, title: 'Recovered Task')];
         };
 
       await tester.pumpWidget(_buildTestApp(api));
@@ -108,51 +107,57 @@ void main() {
       expect(find.text('No tasks yet'), findsOneWidget);
     });
 
-    testWidgets('displays summary counts, filters, search, toggle, and delete', (
-      WidgetTester tester,
-    ) async {
-      final api = _MockDashboardApiService()
-        ..onGetTasks = () async => const [
-              TaskModel(id: 1, userId: 1, title: 'Buy groceries', completed: false),
-              TaskModel(id: 2, userId: 1, title: 'Write report', completed: true),
-              TaskModel(id: 3, userId: 1, title: 'Call Alice', completed: false),
-            ];
+    testWidgets(
+      'displays summary counts, filters, search, toggle, and delete',
+      (WidgetTester tester) async {
+        final api = _MockDashboardApiService()
+          ..onGetTasks = () async => const [
+            TaskModel(
+              id: 1,
+              userId: 1,
+              title: 'Buy groceries',
+              completed: false,
+            ),
+            TaskModel(id: 2, userId: 1, title: 'Write report', completed: true),
+            TaskModel(id: 3, userId: 1, title: 'Call Alice', completed: false),
+          ];
 
-      await tester.pumpWidget(_buildTestApp(api));
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(_buildTestApp(api));
+        await tester.pumpAndSettle();
 
-      // Summary: Total 3, Pending 2, Completed 1
-      expect(find.text('3'), findsOneWidget);
-      expect(find.text('2'), findsOneWidget);
-      expect(find.text('1'), findsOneWidget);
+        // Summary: Total 3, Pending 2, Completed 1
+        expect(find.text('3'), findsOneWidget);
+        expect(find.text('2'), findsOneWidget);
+        expect(find.text('1'), findsOneWidget);
 
-      // Filter: Completed
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Completed'));
-      await tester.pumpAndSettle();
-      expect(find.text('Write report'), findsOneWidget);
-      expect(find.text('Buy groceries'), findsNothing);
+        // Filter: Completed
+        await tester.tap(find.widgetWithText(ChoiceChip, 'Completed'));
+        await tester.pumpAndSettle();
+        expect(find.text('Write report'), findsOneWidget);
+        expect(find.text('Buy groceries'), findsNothing);
 
-      // Filter: All + Search
-      await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'groceries');
-      await tester.pumpAndSettle();
-      expect(find.text('Buy groceries'), findsOneWidget);
-      expect(find.text('Call Alice'), findsNothing);
+        // Filter: All + Search
+        await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'groceries');
+        await tester.pumpAndSettle();
+        expect(find.text('Buy groceries'), findsOneWidget);
+        expect(find.text('Call Alice'), findsNothing);
 
-      // Clear search
-      await tester.tap(find.byTooltip('Clear search'));
-      await tester.pumpAndSettle();
-      expect(find.text('Call Alice'), findsOneWidget);
+        // Clear search
+        await tester.tap(find.byTooltip('Clear search'));
+        await tester.pumpAndSettle();
+        expect(find.text('Call Alice'), findsOneWidget);
 
-      // Delete with confirmation
-      await tester.tap(find.byTooltip('Delete task').first);
-      await tester.pumpAndSettle();
-      expect(find.text('Delete task?'), findsOneWidget);
+        // Delete with confirmation
+        await tester.tap(find.byTooltip('Delete task').first);
+        await tester.pumpAndSettle();
+        expect(find.text('Delete task?'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
-      await tester.pumpAndSettle();
-      expect(find.text('Buy groceries'), findsNothing);
-    });
+        await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+        await tester.pumpAndSettle();
+        expect(find.text('Buy groceries'), findsNothing);
+      },
+    );
   });
 }

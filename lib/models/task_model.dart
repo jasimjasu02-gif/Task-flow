@@ -45,12 +45,7 @@ class TaskModel {
   }
 
   /// Returns a copy of this [TaskModel] with the specified fields replaced.
-  TaskModel copyWith({
-    int? id,
-    int? userId,
-    String? title,
-    bool? completed,
-  }) {
+  TaskModel copyWith({int? id, int? userId, String? title, bool? completed}) {
     return TaskModel(
       id: id ?? this.id,
       userId: userId ?? this.userId,

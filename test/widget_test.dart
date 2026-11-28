@@ -7,8 +7,8 @@ import 'package:taskflow/services/api_service.dart';
 class _StubApiService implements ApiService {
   @override
   Future<List<TaskModel>> getTasks() async => const [
-        TaskModel(id: 1, userId: 1, title: 'Sample Task'),
-      ];
+    TaskModel(id: 1, userId: 1, title: 'Sample Task'),
+  ];
 
   @override
   Future<TaskModel> createTask(TaskModel task) async => task.copyWith(id: 2);
